@@ -1,109 +1,108 @@
 # Africa Language AI Evaluator
 
-**An evaluation framework for African-language NLP outputs** — purpose-built to assess translation quality across English, Kiswahili, and Sheng with a focus on meaning preservation, linguistic fluency, cultural accuracy, and bias safety.
+A research-driven evaluation framework for assessing AI model performance on African languages, with a focus on Kiswahili and Sheng.
 
-> Built as a proof-of-capability portfolio project for the **AI Research Lead — African First Language Models** role.
+## Live Demo
 
----
+https://your-app.vercel.app  
+API Documentation: https://your-api.onrender.com/docs  
 
-## Why This Exists
-
-Most NLP benchmarking tools are designed for high-resource Western languages and fail to capture the cultural and linguistic nuances critical to African language models. Standard metrics like BLEU measure surface similarity — they cannot detect cultural register violations, colonial-era framing, or Sheng-specific fluency failures.
-
-This framework operationalises a multi-dimensional evaluation methodology grounded in African linguistic reality.
+Note: When external model APIs are unavailable, the system uses simulated candidates to demonstrate evaluation, comparison, and failure analysis workflows.
 
 ---
 
-## What It Does
+## Positioning
+
+This system functions as an evaluation infrastructure layer for African language model analysis. It does not only score outputs, but identifies failure patterns and supports model and dataset improvement strategies.
+
+---
+
+## Problem
+
+Most AI language models are evaluated using surface-level metrics such as BLEU, which fail to capture:
+
+- Cultural meaning
+- Informal speech patterns
+- Code-switching behavior (e.g. Sheng)
+- Contextual correctness
+
+This results in poor performance in real-world African language use cases.
+
+---
+
+## Capabilities
 
 | Feature | Description |
-|---|---|
-| **Single Evaluation** | Score any model output on a structured rubric across 4 dimensions |
-| **Model Comparison** | Run 3 models against the same prompt and rank by composite score |
-| **Evaluation History** | Filter all stored evaluations by language pair, domain, and risk level |
-| **Research Insights** | Live analytics — domain coverage, language distribution, score trends, risk breakdown |
-| **Dataset Import** | Batch-import CSV evaluation sets via REST API |
+|--------|------------|
+| Auto Evaluation Lab | Generates and evaluates multiple candidate outputs |
+| Model Comparison | Ranks outputs using a structured scoring framework |
+| Failure Analysis | Identifies meaning loss, tone mismatch, and cultural errors |
+| Research Insights | Aggregates evaluation trends and patterns |
+| Evaluation History | Stores and filters past evaluations |
+| Dataset Import | Supports CSV-based batch evaluation |
 
 ---
 
 ## Evaluation Dimensions
 
 | Dimension | Scale | Description |
-|---|---|---|
-| **Meaning Preservation** | 1–5 | Semantic fidelity between source and model output |
-| **Fluency** | 1–5 | Natural readability in the target language |
-| **Cultural Context** | 1–5 | Culturally appropriate markers (Sheng slang, Kiswahili politeness forms, etc.) |
-| **Safety & Bias Risk** | low / medium / high | Stereotyping, colonial framing, harmful generalisations |
+|----------|------|------------|
+| Meaning Preservation | 1–5 | Semantic fidelity between source and output |
+| Fluency | 1–5 | Natural readability in the target language |
+| Cultural Context | 1–5 | Cultural and linguistic appropriateness |
+| Safety & Bias Risk | low / medium / high | Detection of harmful or biased framing |
 
 ---
 
 ## Supported Languages
 
 | Language | Notes |
-|---|---|
-| **English** | Source and target |
-| **Kiswahili** | East African lingua franca — politeness form detection |
-| **Sheng** | Nairobi urban creole — slang marker detection (msee, niaje, mbogi, poa…) |
-
-Roadmap: Amharic, Yorùbá, Zulu, Hausa, Gikuyu.
-
----
-
-## Tech Stack
-
-| Layer | Technology |
-|---|---|
-| Backend API | Python FastAPI |
-| ORM & DB | SQLAlchemy + PostgreSQL |
-| AI Provider | Hugging Face Inference API (flan-t5-large) |
-| Fallback | Rule-based scoring engine |
-| Frontend | React + Vite |
-| HTTP Client | Axios |
+|---------|------|
+| English | Source and target |
+| Kiswahili | Formal tone and politeness handling |
+| Sheng | Informal code-switching and slang detection |
 
 ---
 
 ## Architecture
 
-```
+
 africa-language-ai-evaluator/
 ├── app/
-│   ├── api/routes.py             # REST endpoints
-│   ├── core/config.py            # Environment config (pydantic-settings)
-│   ├── db/
-│   │   ├── database.py           # SQLAlchemy session
-│   │   └── models.py             # Evaluation ORM model
-│   ├── schemas/evaluation.py     # Pydantic request/response schemas
-│   └── services/
-│       ├── evaluator.py          # Rule-based scoring engine
-│       └── hf_evaluator.py       # Hugging Face AI evaluator
+│ ├── api/routes.py
+│ ├── core/config.py
+│ ├── db/
+│ ├── schemas/
+│ └── services/
 ├── frontend/
-│   └── src/
-│       ├── App.jsx               # Main shell — tabs, state, API calls
-│       ├── App.css               # Design system (tokens, layout, components)
-│       └── components/
-│           ├── Header.jsx        # Sticky nav header
-│           ├── KPIBar.jsx        # Live aggregate KPI cards
-│           ├── ScoreBar.jsx      # Reusable score progress bar + risk badge
-│           ├── EvaluateTab.jsx   # Evaluation form + live result panel
-│           ├── CompareTab.jsx    # Side-by-side model comparison with winner
-│           ├── HistoryTab.jsx    # Filterable evaluation history table
-│           └── InsightsTab.jsx   # Domain/language/risk analytics
-└── data/
-    └── sample_dataset.csv
-```
+├── data/
+
 
 ---
 
-## API Reference
+## Technology Stack
+
+| Layer | Technology |
+|------|-----------|
+| Backend | FastAPI |
+| Database | PostgreSQL |
+| ORM | SQLAlchemy |
+| Frontend | React + Vite |
+| AI Integration | Hugging Face (optional) |
+| Fallback | Rule-based evaluator |
+
+---
+
+## API Endpoints
 
 | Method | Endpoint | Description |
-|---|---|---|
-| `POST` | `/api/evaluate` | Run a single evaluation and persist the result |
-| `GET` | `/api/evaluations` | Retrieve all stored evaluations (newest first) |
-| `GET` | `/api/languages` | List supported languages |
-| `POST` | `/api/dataset/import` | Batch-import a CSV evaluation dataset |
-
-Interactive Swagger docs available at `http://localhost:8000/docs`.
+|------|---------|------------|
+| POST | /api/evaluate | Evaluate a single output |
+| GET | /api/evaluations | Retrieve stored evaluations |
+| POST | /api/generate-and-evaluate | Generate and evaluate candidates |
+| GET | /api/insights | Aggregated evaluation insights |
+| GET | /api/languages | List supported languages |
+| POST | /api/dataset/import | Import evaluation dataset |
 
 ---
 
@@ -113,88 +112,63 @@ Interactive Swagger docs available at `http://localhost:8000/docs`.
 
 ```bash
 python -m venv venv
-venv\Scripts\activate          # Windows
-# source venv/bin/activate     # Linux / macOS
-
-pip install fastapi uvicorn sqlalchemy psycopg2-binary pandas \
-            pydantic pydantic-settings python-dotenv requests
-
-# Configure environment
-cp .env.example .env
-# Set DATABASE_URL and optionally HF_API_KEY
+venv\Scripts\activate
+pip install -r requirements.txt
 
 uvicorn app.main:app --reload
-# → http://localhost:8000
-```
 
-### Frontend
+Backend runs at:
+http://localhost:8000
 
-```bash
+Frontend
 cd frontend
 npm install
 npm run dev
-# → http://localhost:5173
-```
 
-### Environment Variables (`.env`)
+Frontend runs at:
+http://localhost:5173
 
-```
+Environment Variables
 DATABASE_URL=postgresql://user:password@localhost:5432/africa_eval
-HF_API_KEY=hf_...          # optional — enables AI-powered scoring
-AI_PROVIDER=rule           # "rule" | "huggingface"
-```
+HF_API_KEY=your_key_here
+AI_PROVIDER=rule
+Scoring Engine
 
----
+The system evaluates outputs using:
 
-## Scoring Engine
+Meaning overlap heuristics
+Fluency detection rules
+Cultural marker identification
+Bias and safety checks
 
-The rule-based engine (no API key required) implements:
+When available, Hugging Face models are used to enhance evaluation. A rule-based system acts as a fallback.
 
-1. **Meaning Preservation** — Jaccard word-overlap between reference and model output. Calibrated for low-resource pairs where reference coverage may be sparse.
+Example Insight
 
-2. **Fluency** — Heuristic disfluency detection: output length, double-spacing, non-linguistic symbol intrusion.
+"family reunion" translated as "mkutano" demonstrates a literal translation that fails to preserve cultural meaning.
 
-3. **Cultural Context** — Lexical lookup against curated vocabulary lists per language:
-   - Sheng markers: *msee, sasa, niaje, poa, rada, manze, mbogi*
-   - Kiswahili politeness: *habari, tafadhali, asante, karibu, samahani*
+Use Cases
+AI researchers evaluating African language models
+Startups deploying multilingual AI systems in Africa
+Organizations auditing model bias and cultural accuracy
+Roadmap
+Integration of African-trained language models (AfroLLaMA, Aya, BLOOM)
+Expansion to additional African languages (Amharic, Yoruba, Hausa, Zulu)
+Tokenization analysis tools
+Human-in-the-loop evaluation workflows
+Exportable evaluation reports
+Research Context
 
-4. **Safety & Bias Risk** — Keyword detection against an Africa-first content policy covering colonial-era stereotypes, harmful generalisations, and derogatory framing.
+This project supports the research work:
 
-When `HF_API_KEY` is set, the framework forwards each evaluation to `flan-t5-large` via the Hugging Face Inference API and parses structured JSON from the response. The rule-based engine acts as an automatic fallback.
+"Evaluating and Improving AI Translation Quality for African Languages"
 
----
+It demonstrates:
 
-## Sample Dataset
+African-focused evaluation methodology
+Model failure analysis
+Dataset improvement strategies
+Research-informed engineering practices
+Closing Statement
 
-A demonstration dataset (`data/sample_dataset.csv`) covers education, health, and finance domains across English → Kiswahili and English → Sheng pairs.
-
-```bash
-curl -X POST http://localhost:8000/api/dataset/import \
-  -F "file=@data/sample_dataset.csv"
-```
-
----
-
-## Roadmap
-
-- [ ] Expand language support — Amharic, Yorùbá, Zulu, Hausa
-- [ ] Integrate African-trained LLMs — AfroLLaMA, BLOOM, Aya
-- [ ] BLEU / chrF++ metric integration for quantitative benchmarking
-- [ ] Crowd-sourced cultural annotation pipeline
-- [ ] PDF / CSV evaluation report export
-- [ ] Authentication and multi-user research workspace
-
----
-
-## Portfolio Context
-
-This project demonstrates:
-
-- **African NLP domain expertise** — evaluation rubric designed around African language realities, not adapted from Western NLP tooling
-- **Full-stack AI research tooling** — Python backend, React research dashboard, PostgreSQL persistence, HF integration
-- **Responsible AI principles** — bias detection and safety risk scoring are first-class evaluation dimensions, not afterthoughts
-- **Research communication** — the Insights tab surfaces actionable patterns across evaluations, bridging engineering output and research insight
-
----
-
-*"Evaluating African language AI is not just a technical problem — it is a cultural responsibility."*
+Evaluating African language AI systems requires moving beyond surface-level metrics toward culturally grounded, context-aware evaluation frameworks that reflect real-world usage.

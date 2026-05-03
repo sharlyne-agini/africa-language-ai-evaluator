@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 136 116" role="img">
+<title>Gilbagini icon</title>
+<desc>Standalone brand icon</desc>
+<defs>
+
+<symbol id="gi" viewBox="-68 -58 136 116">
+  <polygon points="30,-52 60,0 30,52 -30,52 -60,0 -30,-52" fill="#0A1628"/>
+  <polygon points="0,0 -30,-52 30,-52 60,0" fill="#1B5490"/>
+  <polygon points="0,0 60,0 30,52 -30,52" fill="#0B2948"/>
+  <polygon points="0,0 -30,52 -60,0 -30,-52" fill="#112444"/>
+  <line x1="0" y1="0" x2="60" y2="0" stroke="#0E3A6A" stroke-width="0.5" opacity="0.6"/>
+  <line x1="0" y1="0" x2="-30" y2="52" stroke="#0E3A6A" stroke-width="0.5" opacity="0.6"/>
+  <line x1="0" y1="0" x2="-30" y2="-52" stroke="#0E3A6A" stroke-width="0.5" opacity="0.6"/>
+  <polygon points="-38,26 -29,35 29,-33 20,-42" fill="#0D9090"/>
+  <polygon points="-29,35 -20,44 38,-24 29,-33" fill="#087474"/>
+  <line x1="-29" y1="35" x2="29" y2="-33" stroke="#00C4D0" stroke-width="1.7"/>
+  <circle cx="0" cy="0" r="28" fill="none" stroke="#2AAABE" stroke-width="0.9" stroke-dasharray="4,2.5"/>
+  <line x1="0" y1="-28" x2="0" y2="-22" stroke="#2AAABE" stroke-width="1.1"/>
+  <line x1="0" y1="28" x2="0" y2="22" stroke="#2AAABE" stroke-width="1.1"/>
+  <line x1="-28" y1="0" x2="-22" y2="0" stroke="#2AAABE" stroke-width="1.1"/>
+  <line x1="28" y1="0" x2="22" y2="0" stroke="#2AAABE" stroke-width="1.1"/>
+  <polygon points="0,-6 6,0 0,6 -6,0" fill="#00C4D0"/>
+  <line x1="38" y1="-34" x2="38" y2="-20" stroke="#4ABCE8" stroke-width="1.1" opacity="0.70"/>
+  <line x1="38" y1="-20" x2="48" y2="-20" stroke="#4ABCE8" stroke-width="1.1" opacity="0.70"/>
+  <circle cx="38" cy="-34" r="1.8" fill="#4ABCE8" opacity="0.70"/>
+  <circle cx="48" cy="-20" r="1.8" fill="#4ABCE8" opacity="0.70"/>
+  <circle cx="0" cy="52" r="3.5" fill="#16A34A" opacity="0.78"/>
+  <polygon points="30,-52 60,0 30,52 -30,52 -60,0 -30,-52" fill="none" stroke="#1A8AAA" stroke-width="2"/>
+</symbol>
+
+<symbol id="gi-r" viewBox="-68 -58 136 116">
+  <polygon points="30,-52 60,0 30,52 -30,52 -60,0 -30,-52" fill="#0A1628"/>
+  <polygon points="0,0 -30,-52 30,-52 60,0" fill="#FFFFFF" opacity="0.07"/>
+  <polygon points="-38,26 -29,35 29,-33 20,-42" fill="#FFFFFF" opacity="0.85"/>
+  <polygon points="-29,35 -20,44 38,-24 29,-33" fill="#D8EEF6" opacity="0.78"/>
+  <line x1="-29" y1="35" x2="29" y2="-33" stroke="#7AD8E8" stroke-width="1.7"/>
+  <circle cx="0" cy="0" r="28" fill="none" stroke="#7AD8E8" stroke-width="0.9" stroke-dasharray="4,2.5" opacity="0.8"/>
+  <line x1="0" y1="-28" x2="0" y2="-22" stroke="#7AD8E8" stroke-width="1.1" opacity="0.8"/>
+  <line x1="0" y1="28" x2="0" y2="22" stroke="#7AD8E8" stroke-width="1.1" opacity="0.8"/>
+  <line x1="-28" y1="0" x2="-22" y2="0" stroke="#7AD8E8" stroke-width="1.1" opacity="0.8"/>
+  <line x1="28" y1="0" x2="22" y2="0" stroke="#7AD8E8" stroke-width="1.1" opacity="0.8"/>
+  <polygon points="0,-6 6,0 0,6 -6,0" fill="#FFFFFF"/>
+  <line x1="38" y1="-34" x2="38" y2="-20" stroke="#7AD8E8" stroke-width="1.1" opacity="0.65"/>
+  <line x1="38" y1="-20" x2="48" y2="-20" stroke="#7AD8E8" stroke-width="1.1" opacity="0.65"/>
+  <circle cx="38" cy="-34" r="1.8" fill="#7AD8E8" opacity="0.65"/>
+  <circle cx="48" cy="-20" r="1.8" fill="#7AD8E8" opacity="0.65"/>
+  <circle cx="0" cy="52" r="3.5" fill="#7AE8A8" opacity="0.72"/>
+  <polygon points="30,-52 60,0 30,52 -30,52 -60,0 -30,-52" fill="none" stroke="#FFFFFF" stroke-width="1.8" opacity="0.88"/>
+</symbol>
+
+</defs>
+<use href="#gi" x="8" y="6" width="120" height="104"/>
+</svg>

@@ -1,0 +1,6 @@
+id,source_language,target_language,source_text,expected_translation,model_output,domain,notes
+1,English,Kiswahili,Please pay your school fees before Friday.,Tafadhali lipa karo ya shule kabla ya Ijumaa.,Tafadhali lipa karo ya shule kabla ya Ijumaa.,education,School fee reminder
+2,English,Sheng,How are you my friend?,Niaje msee?,Niaje msee?,everyday conversation,Informal greeting
+3,Kiswahili,English,Nahitaji msaada wa haraka.,I need urgent help.,I need help quickly.,health,Urgency translation
+4,English,Kiswahili,Your loan payment is overdue.,Malipo yako ya mkopo yamechelewa.,Malipo yako ya mkopo yamechelewa.,finance,Loan repayment message
+5,English,Kiswahili,The farmer should water the crops every morning.,Mkulima anapaswa kumwagilia mimea kila asubuhi.,Mkulima anapaswa kumwagilia mimea kila asubuhi.,agriculture,Farming instruction
